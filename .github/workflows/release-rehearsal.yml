@@ -1,0 +1,116 @@
+name: Release rehearsal
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: release-rehearsal-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rehearse:
+    name: Build, inspect, install, SBOM and attest
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+
+      - name: Sync frozen environment
+        run: uv sync --locked --python 3.11
+
+      - name: Verify clean public export
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/public-export"
+          git archive --format=tar HEAD | tar -xf - -C "$RUNNER_TEMP/public-export"
+          uv run --no-sync python scripts/verify_public_export.py \
+            --root "$RUNNER_TEMP/public-export" \
+            --require-contracts
+
+      - name: Compile and run full suite
+        run: |
+          uv run --no-sync python -m compileall -q src tests scripts
+          uv run --no-sync python -m unittest discover -s tests -v
+          uv lock --check
+
+      - name: Build wheel and sdist
+        run: uv build
+
+      - name: Install wheel in clean environment
+        shell: bash
+        run: |
+          WHEEL="$(python -c 'import glob; paths=glob.glob("dist/*.whl"); assert len(paths)==1, paths; print(paths[0])')"
+          python -m venv "$RUNNER_TEMP/wheel-smoke"
+          "$RUNNER_TEMP/wheel-smoke/bin/python" -m pip install --no-deps "$WHEEL"
+          "$RUNNER_TEMP/wheel-smoke/bin/obveri" --version
+          "$RUNNER_TEMP/wheel-smoke/bin/obveri" --help
+          "$RUNNER_TEMP/wheel-smoke/bin/obveri-broker" --help
+
+      - name: Install sdist in clean environment
+        shell: bash
+        run: |
+          SDIST="$(python -c 'import glob; paths=glob.glob("dist/*.tar.gz"); assert len(paths)==1, paths; print(paths[0])')"
+          python -m venv "$RUNNER_TEMP/sdist-smoke"
+          "$RUNNER_TEMP/sdist-smoke/bin/python" -m pip install --no-deps "$SDIST"
+          "$RUNNER_TEMP/sdist-smoke/bin/obveri" --version
+          "$RUNNER_TEMP/sdist-smoke/bin/obveri" --help
+          "$RUNNER_TEMP/sdist-smoke/bin/obveri-broker" --help
+
+      - name: Generate SPDX SBOM
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: dist
+          format: spdx-json
+          output-file: dist/sbom.spdx.json
+          upload-artifact: false
+
+      - name: Generate checksum manifest
+        shell: bash
+        run: |
+          cd dist
+          sha256sum ./*.whl ./*.tar.gz ./sbom.spdx.json > SHA256SUMS
+          sha256sum --check SHA256SUMS
+
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.whl
+            dist/*.tar.gz
+
+      - name: Attest SPDX SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.whl
+            dist/*.tar.gz
+          sbom-path: dist/sbom.spdx.json
+
+      - name: Upload rehearsal evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: obveri-release-rehearsal-${{ github.sha }}
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS
+            dist/sbom.spdx.json
+          if-no-files-found: error
+          retention-days: 14

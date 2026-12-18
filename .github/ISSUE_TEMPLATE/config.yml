@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private vulnerability report
+    url: https://github.com/obveri/obveri/security/advisories/new
+    about: Do not disclose suspected vulnerabilities in public issues. This channel must be enabled and verified before public launch.

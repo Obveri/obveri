@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obveri — Observe. Verify. Proceed.</title>
+<meta name="description" content="See which AI agent owns each local process, port and worktree, then verify cleanup before the next job starts.">
+<meta name="theme-color" content="#050708">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://obveri.com/">
+<link rel="alternate" hreflang="en" href="https://obveri.com/">
+<link rel="alternate" hreflang="th" href="https://obveri.com/th/">
+<link rel="alternate" hreflang="x-default" href="https://obveri.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Obveri">
+<meta property="og:title" content="Know what your AI agents left behind.">
+<meta property="og:description" content="Obveri identifies who owns local processes, ports and worktrees, then verifies cleanup without touching unknown work.">
+<meta property="og:url" content="https://obveri.com/">
+<meta property="og:image" content="https://obveri.com/assets/obveri-cover.jpg">
+<meta property="og:image:alt" content="Obveri — Observe. Verify. Proceed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Know what your AI agents left behind.">
+<meta name="twitter:description" content="See who owns local processes, ports and worktrees before stopping, removing or starting the next job.">
+<meta name="twitter:image" content="https://obveri.com/assets/obveri-cover.jpg">
+<link rel="icon" href="/assets/obveri-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="wrap nav">
+  <a class="brand" href="/" aria-label="Obveri home"><svg class="mark" aria-hidden="true" focusable="false" viewBox="180 90 894 894"><rect x="180" y="90" width="894" height="894" rx="84" fill="#050708"/><path d="M699 268H556Q514 268 485 298L390 395Q365 421 365 458V550Q365 588 392 615L493 716Q520 743 558 743H697Q735 743 762 716L862 616Q889 589 889 551V458Q889 420 862 393L806 337" fill="none" stroke="#83FA78" stroke-width="110" stroke-linecap="round" stroke-linejoin="round"/></svg>obveri</a>
+  <nav class="navlinks" aria-label="Primary navigation"><a href="#how">How it works</a><a href="#boundary">Alpha boundary</a><a class="lang" href="/th/" lang="th" hreflang="th">TH</a><a class="cta" href="#invite">Request access</a></nav>
+</header>
+<main id="main-content">
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">Windows trusted-user Alpha · 0.2.0a2</div>
+    <h1>Know what your AI agents left behind.</h1>
+    <p class="lede">Obveri shows which agent owns each process, port and worktree, then verifies that cleanup is complete before the next job starts. Unknown work stays untouched.</p>
+    <div class="actions"><a class="button" href="#problems">See what Obveri catches</a><button class="button secondary" type="button" data-open>Request Alpha access</button></div>
+    <div class="alpha mono">INVITE ONLY · WINDOWS 11 · LOCAL LOW-RISK WORK</div>
+  </div>
+  <div class="receipt" role="region" aria-label="Illustrative Obveri evidence console">
+    <div class="receiptbar"><span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot on"></i></span><span class="mono">ILLUSTRATIVE EVIDENCE · NOT LIVE</span></div>
+    <div class="console-tabs" role="tablist" aria-label="Example evidence views"><button class="console-tab" id="tab-events" role="tab" aria-selected="true" aria-controls="panel-events">event stream</button><button class="console-tab" id="tab-receipt" role="tab" aria-selected="false" aria-controls="panel-receipt" tabindex="-1">receipt</button><button class="console-tab" id="tab-boundary" role="tab" aria-selected="false" aria-controls="panel-boundary" tabindex="-1">boundary</button></div>
+    <div class="console-panel active" id="panel-events" role="tabpanel" aria-labelledby="tab-events"><div class="event"><time>00:00.012</time><span><b>observe</b> process=14720 port=4310</span></div><div class="event"><time>00:00.018</time><span><b>match</b> candidate=7be4…a902 generation=4</span></div><div class="event"><time>00:00.026</time><span><b>verify</b> audit_chain=valid containment=owned</span></div><div class="event"><time>00:00.031</time><span><b>closeout</b> active_processes=0 port=clear</span></div><div class="decision"><span class="mono">DECISION</span><strong class="mono">PROCEED</strong></div></div>
+    <div class="console-panel" id="panel-receipt" role="tabpanel" aria-labelledby="tab-receipt" hidden><div class="receiptbody"><div class="rtitle"><strong>Verified closeout</strong><span class="seal mono">SHA-256 SEALED</span></div><div class="row"><span>candidate</span><b class="mono hash">7be4…a902</b></div><div class="row"><span>worktree</span><b>C:\work\agent-preview</b></div><div class="row"><span>containment</span><b>job-object / generation 4</b></div><div class="row"><span>processes</span><b>0 active · root absent</b></div><div class="row"><span>ports</span><b>4310 clear</b></div></div></div>
+    <div class="console-panel" id="panel-boundary" role="tabpanel" aria-labelledby="tab-boundary" hidden><div class="event"><time>YES</time><span>Windows broker-managed local lifecycle</span></div><div class="event"><time>YES</time><span>readiness · preflight · status · closeout</span></div><div class="event"><time>NO</time><span>production / deployment authority</span></div><div class="event"><time>NO</time><span>macOS / Linux managed lifecycle</span></div><div class="event"><time>NO</time><span>hostile same-user isolation</span></div></div>
+  </div>
+</section>
+<section class="ticker"><div class="wrap tickerin mono"><span><b>OBSERVE</b> what is running</span><span><b>VERIFY</b> who owns it</span><span><b>PROCEED</b> only with proof</span></div></section>
+<section class="wrap section problem-section" id="problems">
+  <div class="sectionhead"><h2>One machine. Several agents. No more mystery leftovers.</h2><p>A conversation can end while its server, browser or worker keeps running. Obveri gives the next agent evidence instead of terminal folklore.</p></div>
+  <div class="outcomes" aria-label="Problems Obveri helps identify"><article><span class="outcome-mark">01</span><h3>Identify who owns a port</h3><p>See which recorded job claims the listener before starting another server.</p></article><article><span class="outcome-mark">02</span><h3>Find previews still running</h3><p>Check the live process tree instead of trusting that the previous chat cleaned up.</p></article><article><span class="outcome-mark">03</span><h3>Verify a worktree is safe to remove</h3><p>Keep a worktree blocked while its recorded lifecycle is unresolved.</p></article><article><span class="outcome-mark">04</span><h3>Leave unknown processes untouched</h3><p>Report the collision without killing work Obveri cannot prove it owns.</p></article></div>
+</section>
+<section class="wrap section" id="how">
+  <div class="sectionhead"><h2>See it. Match it. Then decide.</h2><p>A PID or an open port is only a clue. Obveri compares live Windows observations with the exact job record and its durable ownership history.</p></div>
+  <div class="flow"><article class="step"><div class="num mono">01 / OBSERVE</div><h3>Read what exists now.</h3><p>Inspect process identity, declared ports, project and worktree evidence without adopting or killing unknown work.</p></article><article class="step"><div class="num mono">02 / VERIFY</div><h3>Match it to the right job.</h3><p>Compare the live resource with its candidate digest, ownership generation and audit history.</p></article><article class="step"><div class="num mono">03 / PROCEED</div><h3>Continue only when evidence agrees.</h3><p>Unknown listeners, identity drift and incomplete cleanup stay blocked instead of being explained away.</p></article></div>
+</section>
+<section class="wrap section" id="boundary">
+  <div class="sectionhead"><h2>An Alpha with visible limits.</h2><p>The first cohort is deliberately narrow. Obveri manages low-risk local Windows commands; it does not grant production authority or claim containment on unsupported platforms.</p></div>
+  <div class="boundary"><article class="bound"><h3>Included now</h3><ul><li>Windows broker-managed local lifecycle</li><li>Readiness doctor and admission preflight</li><li>Fenced ownership and durable audit</li><li>Verified closeout and cleanup receipts</li></ul></article><article class="bound no"><h3>Not claimed</h3><ul><li>Production or deployment enforcement</li><li>macOS / Linux managed lifecycle</li><li>Hostile same-user isolation</li><li>Test and artifact attestation</li></ul></article></div>
+</section>
+<section class="final" id="invite"><div class="wrap"><div class="eyebrow">First cohort · 5–10 operators</div><h2>Bring one messy local workflow.</h2><p>We are inviting developers who run multiple agents, worktrees and preview servers on Windows, and who are willing to test the hard cases rather than only the happy path.</p><button class="button" type="button" data-open>Request Alpha access</button></div></section>
+</main>
+<footer class="wrap footer"><span>Obveri · Observe. Verify. Proceed.</span><nav class="project-links" aria-label="Project links"><a href="https://github.com/obveri/obveri" rel="noreferrer">GitHub</a><a href="https://github.com/obveri/obveri/security/policy" rel="noreferrer">Security</a><a href="https://github.com/obveri/obveri/blob/main/docs/PRIVACY_AND_DATA_HANDLING.md" rel="noreferrer">Privacy</a></nav><span>MIT · Trusted-user Windows Alpha</span></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-describedby="modal-description" aria-hidden="true"><div class="dialog"><button class="close" type="button" aria-label="Close">×</button><div class="eyebrow">Invite flow preview</div><h3 id="mt">Request Alpha access</h3><p id="modal-description">The launch form will ask about your Windows environment, agent workflow and one resource-collision problem. The invitation channel activates only after the release gate.</p><div class="prototype">PREVIEW ONLY · NO DATA SENT</div></div></div>
+</body>
+</html>

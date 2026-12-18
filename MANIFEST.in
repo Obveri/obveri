@@ -1,0 +1,20 @@
+include README.md
+include PACKAGE_README.md
+include CHANGELOG.md
+include LICENSE
+include CODE_OF_CONDUCT.md
+include CONTRIBUTING.md
+include GOVERNANCE.md
+include SECURITY.md
+include SUPPORT.md
+include docs/PUBLIC_RELEASE_PROCESS.md
+recursive-include assets *.svg *.jpg
+recursive-include docs *.md *.txt *.html *.png
+recursive-include examples *.py *.json
+recursive-include schemas *.json
+include scripts/install_team_skill.py
+include scripts/hash_candidate.py
+include scripts/evaluate_run_dogfood.py
+include scripts/verify_public_export.py
+recursive-include skills *.md
+recursive-include tests *.py

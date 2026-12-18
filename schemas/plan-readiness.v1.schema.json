@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://obveri.com/schemas/plan-readiness.v1.schema.json",
+  "title": "Obveri Plan Readiness v1",
+  "description": "Operator contract for resolving product, technology and experience decisions before Greenfield implementation. Current Obveri CLI does not parse this contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "decision_owner",
+    "product_outcome",
+    "tech_stack",
+    "experience_contract",
+    "questions",
+    "approval"
+  ],
+  "properties": {
+    "schema_version": {"const": "obveri.plan-readiness/v1"},
+    "status": {
+      "type": "string",
+      "enum": ["blocked-awaiting-answers", "ready-for-human-review", "approved"]
+    },
+    "decision_owner": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 256},
+    "product_outcome": {"$ref": "#/$defs/productOutcome"},
+    "tech_stack": {"$ref": "#/$defs/techStack"},
+    "experience_contract": {"$ref": "#/$defs/experienceContract"},
+    "questions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/question"}
+    },
+    "approval": {"$ref": "#/$defs/approval"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "approved"}}, "required": ["status"]},
+      "then": {
+        "allOf": [
+          {"$ref": "#/$defs/completePlan"},
+          {
+            "properties": {
+              "approval": {
+                "properties": {"status": {"const": "approved"}},
+                "required": ["status"]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {"status": {"const": "ready-for-human-review"}},
+        "required": ["status"]
+      },
+      "then": {
+        "allOf": [
+          {"$ref": "#/$defs/completePlan"},
+          {
+            "properties": {
+              "approval": {
+                "properties": {"status": {"const": "pending"}},
+                "required": ["status"]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {"status": {"const": "blocked-awaiting-answers"}},
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {"status": {"const": "pending"}},
+            "required": ["status"]
+          }
+        },
+        "not": {"$ref": "#/$defs/completePlan"}
+      }
+    }
+  ],
+  "$defs": {
+    "nullableString": {
+      "type": ["string", "null"],
+      "minLength": 1, "pattern": "\\S",
+      "maxLength": 4096
+    },
+    "nonEmptyStrings": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 1024}
+    },
+    "productOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_user",
+        "job_to_be_done",
+        "success_outcome",
+        "primary_journey",
+        "non_goals",
+        "target_platforms"
+      ],
+      "properties": {
+        "target_user": {"$ref": "#/$defs/nullableString"},
+        "job_to_be_done": {"$ref": "#/$defs/nullableString"},
+        "success_outcome": {"$ref": "#/$defs/nullableString"},
+        "primary_journey": {"$ref": "#/$defs/nullableString"},
+        "non_goals": {
+          "anyOf": [
+            {"$ref": "#/$defs/nonEmptyStrings"},
+            {"type": "null"}
+          ]
+        },
+        "target_platforms": {
+          "anyOf": [
+            {"$ref": "#/$defs/nonEmptyStrings"},
+            {"type": "null"}
+          ]
+        }
+      }
+    },
+    "completePlan": {
+      "type": "object",
+      "properties": {
+        "product_outcome": {
+          "properties": {
+            "target_user": {"type": "string", "minLength": 1, "pattern": "\\S"},
+            "job_to_be_done": {"type": "string", "minLength": 1, "pattern": "\\S"},
+            "success_outcome": {"type": "string", "minLength": 1, "pattern": "\\S"},
+            "primary_journey": {"type": "string", "minLength": 1, "pattern": "\\S"},
+            "non_goals": {"$ref": "#/$defs/nonEmptyStrings"},
+            "target_platforms": {"$ref": "#/$defs/nonEmptyStrings"}
+          }
+        },
+        "tech_stack": {
+          "properties": {"status": {"const": "approved"}},
+          "required": ["status"]
+        },
+        "experience_contract": {
+          "properties": {
+            "status": {"enum": ["approved", "not-applicable-approved"]},
+            "acceptance_checks": {"$ref": "#/$defs/nonEmptyStrings"}
+          },
+          "required": ["status", "acceptance_checks"]
+        },
+        "questions": {
+          "items": {
+            "allOf": [
+              {"$ref": "#/$defs/question"},
+              {"properties": {"status": {"const": "resolved"}}}
+            ]
+          }
+        }
+      }
+    },
+    "stackOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "tradeoffs"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 256},
+        "tradeoffs": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 4096}
+      }
+    },
+    "techStack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "options_considered", "selected", "rationale", "approved_by"],
+      "properties": {
+        "status": {"type": "string", "enum": ["proposed", "approved"]},
+        "options_considered": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/stackOption"}
+        },
+        "selected": {"type": ["string", "null"], "minLength": 1, "pattern": "\\S", "maxLength": 512},
+        "rationale": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 4096},
+        "approved_by": {"type": ["string", "null"], "minLength": 1, "pattern": "\\S", "maxLength": 256}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "approved"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "selected": {"type": "string", "minLength": 1, "pattern": "\\S"},
+              "approved_by": {"type": "string", "minLength": 1, "pattern": "\\S"}
+            }
+          }
+        }
+      ]
+    },
+    "experienceContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applicability",
+        "status",
+        "reference_refs",
+        "mockup_refs",
+        "acceptance_checks",
+        "approved_by",
+        "not_applicable_rationale"
+      ],
+      "properties": {
+        "applicability": {"type": "string", "enum": ["required", "not-applicable"]},
+        "status": {
+          "type": "string",
+          "enum": ["missing", "proposed", "approved", "not-applicable-approved"]
+        },
+        "reference_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 1024}
+        },
+        "mockup_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 1024}
+        },
+        "acceptance_checks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 2048}
+        },
+        "approved_by": {"type": ["string", "null"], "minLength": 1, "pattern": "\\S", "maxLength": 256},
+        "not_applicable_rationale": {"type": ["string", "null"], "minLength": 1, "pattern": "\\S", "maxLength": 2048}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "approved"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "applicability": {"const": "required"},
+              "acceptance_checks": {"minItems": 1},
+              "approved_by": {"type": "string", "minLength": 1, "pattern": "\\S"}
+            },
+            "anyOf": [
+              {"properties": {"reference_refs": {"minItems": 1}}},
+              {"properties": {"mockup_refs": {"minItems": 1}}}
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {"status": {"const": "not-applicable-approved"}},
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "applicability": {"const": "not-applicable"},
+              "approved_by": {"type": "string", "minLength": 1, "pattern": "\\S"},
+              "not_applicable_rationale": {"type": "string", "minLength": 1, "pattern": "\\S"}
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "question",
+        "why_needed",
+        "options",
+        "recommendation",
+        "answer",
+        "owner",
+        "blocking",
+        "status",
+        "affects"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^Q-[A-Z0-9-]+$"},
+        "category": {
+          "type": "string",
+          "enum": ["product", "tech-stack", "visual", "ux", "acceptance", "constraints", "risk"]
+        },
+        "question": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 2048},
+        "why_needed": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 4096},
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 2048}
+        },
+        "recommendation": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 2048},
+        "answer": {"type": ["string", "null"], "minLength": 1, "pattern": "\\S", "maxLength": 4096},
+        "owner": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 256},
+        "blocking": {"type": "boolean"},
+        "status": {"type": "string", "enum": ["open", "answered", "resolved"]},
+        "affects": {"$ref": "#/$defs/nonEmptyStrings"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"status": {"enum": ["answered", "resolved"]}},
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {"answer": {"type": "string", "minLength": 1, "pattern": "\\S"}}
+          }
+        }
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "approved_by", "approved_at", "summary"],
+      "properties": {
+        "status": {"type": "string", "enum": ["pending", "approved"]},
+        "approved_by": {"type": ["string", "null"], "minLength": 1, "pattern": "\\S", "maxLength": 256},
+        "approved_at": {"type": ["string", "null"], "format": "date-time"},
+        "summary": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 4096}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "approved"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "approved_by": {"type": "string", "minLength": 1, "pattern": "\\S"},
+              "approved_at": {"type": "string", "format": "date-time"}
+            }
+          },
+          "else": {
+            "properties": {
+              "approved_by": {"type": "null"},
+              "approved_at": {"type": "null"}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

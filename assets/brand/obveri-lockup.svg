@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-labelledby="title desc">
+  <title id="title">Obveri horizontal logo</title>
+  <desc id="desc">The green Obveri open-loop symbol beside the lowercase Obveri wordmark.</desc>
+  <rect width="640" height="180" rx="24" fill="#050708"/>
+  <g transform="translate(-24 -19) scale(.205)">
+    <path d="M699 268H556Q514 268 485 298L390 395Q365 421 365 458V550Q365 588 392 615L493 716Q520 743 558 743H697Q735 743 762 716L862 616Q889 589 889 551V458Q889 420 862 393L806 337" fill="none" stroke="#83FA78" stroke-width="110" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="198" y="118" fill="#F5F2EB" font-family="Arial Rounded MT Bold, Segoe UI, Arial, sans-serif" font-size="82" font-weight="900" letter-spacing="-5">obveri</text>
+</svg>

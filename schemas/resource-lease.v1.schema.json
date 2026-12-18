@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://obveri.dev/schemas/resource-lease.v1.schema.json",
+  "title": "Obveri Resource Lease v1",
+  "description": "Provider-neutral Phase 0 resource identity and lifecycle contract. Plaintext ownership tokens and raw environments are intentionally excluded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "lease_id",
+    "state",
+    "project_path",
+    "owner_actor_id",
+    "owner_session_id",
+    "candidate_digest",
+    "resource_type",
+    "adapter",
+    "assurance_level",
+    "command_digest",
+    "risk_class",
+    "cleanup_policy",
+    "declared_ports",
+    "resource_identity",
+    "fence_generation",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "lease_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "state": {
+      "type": "string",
+      "enum": [
+        "REQUESTED", "PREPARING", "STARTING", "ACTIVE", "RENEWED",
+        "SUSPECT", "ORPHANED", "ADOPTING", "QUARANTINED", "EXPIRED",
+        "DRAINING", "CLEANING", "CLOSED", "ABANDONED", "START_FAILED",
+        "MISSING", "FAILED", "CLEANUP_BLOCKED"
+      ]
+    },
+    "project_path": { "type": "string", "minLength": 1 },
+    "worktree_path": { "type": ["string", "null"] },
+    "owner_actor_id": { "type": "string", "minLength": 1 },
+    "owner_session_id": { "type": "string", "minLength": 1 },
+    "candidate_digest": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+    "resource_type": { "type": "string", "minLength": 1 },
+    "adapter": { "type": "string", "minLength": 1 },
+    "assurance_level": { "enum": ["revision_bound", "snapshot_only", "observe_only"] },
+    "command_digest": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+    "risk_class": { "enum": ["low", "medium", "high", "production"] },
+    "cleanup_policy": { "enum": ["observe_only", "manual", "contained_expiry"] },
+    "declared_ports": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1, "maximum": 65535 },
+      "uniqueItems": true
+    },
+    "resource_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host_id", "boot_id", "pid", "process_start_time", "containment_id"],
+      "properties": {
+        "host_id": { "type": "string", "minLength": 1 },
+        "boot_id": { "type": "string", "minLength": 1 },
+        "pid": { "type": "integer", "minimum": 1 },
+        "process_start_time": { "type": "string", "minLength": 1 },
+        "executable_path": { "type": ["string", "null"] },
+        "containment_id": { "type": "string", "minLength": 1 },
+        "observed_ports": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1, "maximum": 65535 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "fence_generation": { "type": "integer", "minimum": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" }
+  }
+}

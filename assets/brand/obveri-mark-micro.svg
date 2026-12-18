@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 90 894 894" role="img" aria-labelledby="title desc">
+  <title id="title">Obveri micro mark</title>
+  <desc id="desc">A simplified rounded open loop optimized for small sizes.</desc>
+  <rect x="180" y="90" width="894" height="894" rx="120" fill="#050708"/>
+  <path d="M692 272H556Q518 272 491 300L394 398Q371 422 371 458V548Q371 584 396 609L497 710Q522 735 558 735H694Q730 735 756 710L856 610Q881 585 881 550V461Q881 424 856 399L808 351" fill="none" stroke="#83FA78" stroke-width="124" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

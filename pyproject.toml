@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obveri"
+version = "0.2.0a2"
+description = "Fenced local resource registry primitives for consequential agent work"
+readme = { file = "PACKAGE_README.md", content-type = "text/markdown" }
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Obveri contributors" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://obveri.com"
+Repository = "https://github.com/obveri/obveri"
+Issues = "https://github.com/obveri/obveri/issues"
+Changelog = "https://github.com/obveri/obveri/blob/main/CHANGELOG.md"
+Security = "https://github.com/obveri/obveri/security/policy"
+
+[project.scripts]
+obveri = "obveri.cli:main"
+obveri-broker = "obveri.broker_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = [
+    "jsonschema[format]>=4.23,<5",
+    "pywinpty>=3.1.2,<4; sys_platform == 'win32'",
+]

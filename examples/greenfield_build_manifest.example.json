@@ -1,0 +1,214 @@
+{
+  "schema_version": "obveri.greenfield-build/v1",
+  "status": "example-operator-contract-not-current-cli-input",
+  "project": {
+    "name": "example-system",
+    "decision_owner": "human-product-owner",
+    "repository": "C:/work/example-system",
+    "default_branch": "main",
+    "baseline_revision": "replace-with-full-commit-sha",
+    "specification_refs": [
+      {
+        "path": "docs/system-overview.md",
+        "revision": "replace-with-document-digest-or-commit",
+        "approved": true,
+        "owner": "system-architect",
+        "reviewers": ["human-product-owner"],
+        "supersedes": null,
+        "requirement_ids": ["REQ-API-001"]
+      },
+      {
+        "path": "docs/security-model.md",
+        "revision": "replace-with-document-digest-or-commit",
+        "approved": true,
+        "owner": "security-owner",
+        "reviewers": ["system-architect"],
+        "supersedes": null,
+        "requirement_ids": ["REQ-SEC-001"]
+      }
+    ]
+  },
+  "resources": {
+    "registry_path": "C:/work/.obveri/registry.sqlite",
+    "broker_state_path": "C:/work/.obveri/broker-state.json",
+    "receipt_path": "C:/work/.obveri/receipts",
+    "storage_authorized": true,
+    "storage_recovery_plan": "Back up the local evidence directory before migration and stop on any integrity failure."
+  },
+  "assurance": {
+    "platform": "windows-local-alpha",
+    "production_mutation": "forbidden",
+    "unknown_process_action": "block-never-kill",
+    "test_artifact_attestation": "external-not-provided-by-obveri",
+    "deploy_authority": "separate-explicit-human-approval",
+    "secrets_in_manifest": "forbidden"
+  },
+  "requirements": [
+    {
+      "id": "REQ-API-001",
+      "source_ref": "docs/system-overview.md@replace-with-document-digest-or-commit",
+      "workstream_ids": ["backend", "frontend", "integration"],
+      "test_ids": ["TEST-API-CONTRACT-001"]
+    },
+    {
+      "id": "REQ-SEC-001",
+      "source_ref": "docs/security-model.md@replace-with-document-digest-or-commit",
+      "workstream_ids": ["backend", "integration"],
+      "test_ids": ["TEST-AUTHZ-001"]
+    }
+  ],
+  "decision_log": [
+    {
+      "id": "DEC-001",
+      "status": "resolved-example",
+      "owner": "human-product-owner",
+      "summary": "Example only: replace with the approved API compatibility decision.",
+      "affects": ["REQ-API-001"]
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "backend",
+      "write_owner": "agent-backend",
+      "worktree_path": "C:/work/example-system-backend",
+      "candidate_status": "placeholder-do-not-use",
+      "candidate_sha256": null,
+      "candidate_provenance": {
+        "algorithm": "sha256",
+        "recipe_version": "git-head-diff-untracked-v1",
+        "includes": ["HEAD commit identity", "git diff --binary HEAD", "sorted untracked path plus per-file SHA-256"],
+        "excludes": ["ignored files", "filesystem metadata and timestamps"],
+        "evidence_ref": "example://candidate/backend/provenance-not-captured"
+      },
+      "ports": [4101],
+      "depends_on": [],
+      "acceptance_gates": ["unit", "api-contract", "security"]
+    },
+    {
+      "id": "frontend",
+      "write_owner": "agent-frontend",
+      "worktree_path": "C:/work/example-system-frontend",
+      "candidate_status": "placeholder-do-not-use",
+      "candidate_sha256": null,
+      "candidate_provenance": {
+        "algorithm": "sha256",
+        "recipe_version": "git-head-diff-untracked-v1",
+        "includes": ["HEAD commit identity", "git diff --binary HEAD", "sorted untracked path plus per-file SHA-256"],
+        "excludes": ["ignored files", "filesystem metadata and timestamps"],
+        "evidence_ref": "example://candidate/frontend/provenance-not-captured"
+      },
+      "ports": [4102],
+      "depends_on": ["backend"],
+      "acceptance_gates": ["unit", "accessibility", "e2e"]
+    },
+    {
+      "id": "integration",
+      "write_owner": "agent-integration",
+      "worktree_path": "C:/work/example-system-integration",
+      "candidate_status": "placeholder-do-not-use",
+      "candidate_sha256": null,
+      "candidate_provenance": {
+        "algorithm": "sha256",
+        "recipe_version": "git-head-diff-untracked-v1",
+        "includes": ["HEAD commit identity", "git diff --binary HEAD", "sorted untracked path plus per-file SHA-256"],
+        "excludes": ["ignored files", "filesystem metadata and timestamps"],
+        "evidence_ref": "example://candidate/integration/provenance-not-captured"
+      },
+      "ports": [4103],
+      "depends_on": ["backend", "frontend"],
+      "acceptance_gates": ["integration", "migration", "rollback"]
+    }
+  ],
+  "phase_gates": [
+    "G0-INTAKE",
+    "G10-SPEC",
+    "G20-ARCH",
+    "G30-BASELINE",
+    "G40-DECOMPOSITION",
+    "G50-ADMISSION",
+    "G60-IMPLEMENTATION-CANDIDATE",
+    "G70-VERIFICATION",
+    "G80-INTEGRATION",
+    "G90-RELEASE-CANDIDATE",
+    "G100-CLOSEOUT"
+  ],
+  "gate_evidence": [
+    {
+      "gate_id": "G0-INTAKE",
+      "status": "not-run-example",
+      "required_evidence": ["document inventory", "human decision owner"],
+      "evidence_refs": []
+    },
+    {
+      "gate_id": "G10-SPEC",
+      "status": "not-run-example",
+      "required_evidence": ["approved specification revisions", "resolved decision register"],
+      "evidence_refs": []
+    },
+    {
+      "gate_id": "G20-ARCH",
+      "status": "not-run-example",
+      "required_evidence": ["component and trust boundaries", "API and data contracts"],
+      "evidence_refs": []
+    },
+    {
+      "gate_id": "G30-BASELINE",
+      "status": "not-run-example",
+      "required_evidence": ["baseline revision", "full-suite baseline result"],
+      "evidence_refs": []
+    },
+    {
+      "gate_id": "G40-DECOMPOSITION",
+      "status": "not-run-example",
+      "required_evidence": ["acyclic task dependencies", "write owners", "resource map"],
+      "evidence_refs": []
+    },
+    {
+      "gate_id": "G50-ADMISSION",
+      "status": "not-run-example",
+      "required_evidence": ["Obveri preflight JSON", "preflight exit status"],
+      "evidence_refs": []
+    },
+    {
+      "gate_id": "G60-IMPLEMENTATION-CANDIDATE",
+      "status": "not-run-example",
+      "required_evidence": ["candidate snapshot recipe", "candidate SHA-256", "focused test report"],
+      "evidence_refs": []
+    },
+    {
+      "gate_id": "G70-VERIFICATION",
+      "status": "not-run-example",
+      "required_evidence": ["full test report identity", "security and NFR evidence", "skip inventory"],
+      "evidence_refs": []
+    },
+    {
+      "gate_id": "G80-INTEGRATION",
+      "status": "not-run-example",
+      "required_evidence": ["integration candidate digest", "migration and rollback evidence"],
+      "evidence_refs": []
+    },
+    {
+      "gate_id": "G90-RELEASE-CANDIDATE",
+      "status": "not-run-example",
+      "required_evidence": ["independent review identity", "requirements traceability matrix", "human release decision"],
+      "evidence_refs": []
+    },
+    {
+      "gate_id": "G100-CLOSEOUT",
+      "status": "not-run-example",
+      "required_evidence": ["verified closed receipt or blocked handoff evidence", "successor handoff"],
+      "evidence_refs": []
+    }
+  ],
+  "handoff": {
+    "required": [
+      "candidate digest and snapshot recipe",
+      "source revisions and requirement IDs",
+      "lease IDs, generation values and states",
+      "preflight JSON and exit status",
+      "test and review evidence references",
+      "unresolved blockers and request IDs",
+      "next permitted action and forbidden effects"
+    ]
+  }
+}

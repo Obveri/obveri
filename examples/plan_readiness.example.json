@@ -1,0 +1,97 @@
+{
+  "schema_version": "obveri.plan-readiness/v1",
+  "status": "approved",
+  "decision_owner": "human-product-owner",
+  "product_outcome": {
+    "target_user": "Mobile and desktop players who want an accessible, high-energy racing experience.",
+    "job_to_be_done": "Race a distinctive vehicle through a short, visually convincing course and understand speed, heat and position at a glance.",
+    "success_outcome": "A first-time player can start, finish and replay while describing the experience as a realistic 3D racing game rather than a flat arcade mockup.",
+    "primary_journey": "Choose a vehicle setup, enter a chase-camera race, react to hazards and boosts, finish against three bots, review the result and replay.",
+    "non_goals": [
+      "Online multiplayer in the first vertical slice",
+      "Production deployment during the prototype session"
+    ],
+    "target_platforms": ["Modern desktop browser", "Modern mobile browser"]
+  },
+  "tech_stack": {
+    "status": "approved",
+    "options_considered": [
+      {
+        "name": "Babylon.js with TypeScript",
+        "tradeoffs": "Strong browser-native 3D pipeline, physics and materials with moderate bundle and asset-pipeline complexity."
+      },
+      {
+        "name": "Three.js with TypeScript",
+        "tradeoffs": "Flexible and widely supported, but requires more custom engine structure and gameplay tooling."
+      },
+      {
+        "name": "Canvas 2D",
+        "tradeoffs": "Fastest for logic prototyping but cannot meet the approved realistic 3D visual ceiling."
+      }
+    ],
+    "selected": "Babylon.js with TypeScript",
+    "rationale": "The approved outcome requires a chase camera, realistic water, lighting, materials and 3D spatial motion in a browser.",
+    "approved_by": "human-product-owner"
+  },
+  "experience_contract": {
+    "applicability": "required",
+    "status": "approved",
+    "reference_refs": [
+      "references/approved-racing-camera-and-lighting-board.png"
+    ],
+    "mockup_refs": [
+      "mockups/approved-one-frame-3d-art-target.png",
+      "mockups/approved-water-camera-motion-test.mp4"
+    ],
+    "acceptance_checks": [
+      "The camera reads as a third-person racing chase camera, not a top-down 2D view.",
+      "The water, lighting, vehicle materials and environment have approved realistic 3D depth cues.",
+      "The mobile frame keeps the vehicle, next hazard, race position and heat legible without page scrolling.",
+      "The visual prototype reaches the agreed target frame rate on the named test device."
+    ],
+    "approved_by": "human-product-owner",
+    "not_applicable_rationale": null
+  },
+  "questions": [
+    {
+      "id": "Q-VISUAL-001",
+      "category": "visual",
+      "question": "Should the vertical slice target flat arcade graphics or a realistic 3D racing presentation?",
+      "why_needed": "The answer changes the renderer, asset pipeline, camera model, performance budget and delivery estimate.",
+      "options": [
+        "Flat Canvas 2D arcade prototype",
+        "Stylized low-poly 3D",
+        "Realistic 3D racing presentation"
+      ],
+      "recommendation": "Create and approve one realistic 3D art target before gameplay implementation because visual fidelity is a primary acceptance criterion.",
+      "answer": "Realistic 3D racing presentation; approve a one-frame art target and motion test first.",
+      "owner": "human-product-owner",
+      "blocking": true,
+      "status": "resolved",
+      "affects": ["tech-stack", "renderer", "asset-pipeline", "performance-budget"]
+    },
+    {
+      "id": "Q-STACK-001",
+      "category": "tech-stack",
+      "question": "Which browser 3D stack should own rendering and scene behavior?",
+      "why_needed": "The choice determines water, lighting, physics, tooling and long-term maintenance trade-offs.",
+      "options": [
+        "Babylon.js with TypeScript",
+        "Three.js with TypeScript",
+        "Canvas 2D"
+      ],
+      "recommendation": "Use Babylon.js with TypeScript for the first approved 3D vertical slice.",
+      "answer": "Babylon.js with TypeScript approved.",
+      "owner": "human-product-owner",
+      "blocking": true,
+      "status": "resolved",
+      "affects": ["tech-stack", "architecture", "test-plan"]
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "human-product-owner",
+    "approved_at": "2026-11-12T11:00:00Z",
+    "summary": "Product outcome, realistic 3D visual direction, mockup evidence, Tech Stack and measurable acceptance checks are approved for implementation planning."
+  }
+}

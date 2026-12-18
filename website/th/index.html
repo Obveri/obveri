@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obveri — รู้ว่า AI agent ทิ้งอะไรไว้ในเครื่อง</title>
+<meta name="description" content="ดูว่า process, port และ worktree เป็นของ AI agent ตัวไหน แล้วตรวจว่า cleanup จบจริงก่อนเริ่มงานต่อ">
+<meta name="theme-color" content="#050708">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://obveri.com/th/">
+<link rel="alternate" hreflang="en" href="https://obveri.com/">
+<link rel="alternate" hreflang="th" href="https://obveri.com/th/">
+<link rel="alternate" hreflang="x-default" href="https://obveri.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Obveri">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="AI ทำงานจบแล้ว แต่อะไรยังค้างอยู่ในเครื่อง?">
+<meta property="og:description" content="Obveri บอกว่า agent ตัวไหนเป็นเจ้าของ process, port และ worktree พร้อมตรวจว่า cleanup จบจริงโดยไม่แตะงานที่ไม่รู้เจ้าของ">
+<meta property="og:url" content="https://obveri.com/th/">
+<meta property="og:image" content="https://obveri.com/assets/obveri-cover.jpg">
+<meta property="og:image:alt" content="Obveri — Observe. Verify. Proceed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI ทำงานจบแล้ว แต่อะไรยังค้างอยู่ในเครื่อง?">
+<meta name="twitter:description" content="รู้ว่า agent ตัวไหนเป็นเจ้าของ process, port และ worktree ก่อนหยุด ลบ หรือเริ่มงานต่อ">
+<meta name="twitter:image" content="https://obveri.com/assets/obveri-cover.jpg">
+<link rel="icon" href="/assets/obveri-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+<header class="wrap nav">
+  <a class="brand" href="/th/" aria-label="หน้าหลัก Obveri ภาษาไทย"><svg class="mark" aria-hidden="true" focusable="false" viewBox="180 90 894 894"><rect x="180" y="90" width="894" height="894" rx="84" fill="#050708"/><path d="M699 268H556Q514 268 485 298L390 395Q365 421 365 458V550Q365 588 392 615L493 716Q520 743 558 743H697Q735 743 762 716L862 616Q889 589 889 551V458Q889 420 862 393L806 337" fill="none" stroke="#83FA78" stroke-width="110" stroke-linecap="round" stroke-linejoin="round"/></svg>obveri</a>
+  <nav class="navlinks" aria-label="เมนูหลัก"><a href="#how">ทำงานอย่างไร</a><a href="#boundary">ขอบเขต Alpha</a><a class="lang" href="/" lang="en" hreflang="en">EN</a><a class="cta" href="#invite">ขอทดลอง</a></nav>
+</header>
+<main id="main-content">
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">Windows trusted-user Alpha · 0.2.0a2</div>
+    <h1>AI ทำงานจบแล้ว แต่อะไรยังค้างอยู่ในเครื่อง?</h1>
+    <p class="lede">Obveri บอกว่า process, port และ worktree แต่ละรายการเป็นของ agent ตัวไหน พร้อมตรวจว่า cleanup จบจริงก่อนเริ่มงานต่อ โดยไม่เดาและไม่ไปปิดงานที่ยืนยันเจ้าของไม่ได้</p>
+    <div class="actions"><a class="button" href="#problems">ดูว่า Obveri ตรวจอะไรได้บ้าง</a><button class="button secondary" type="button" data-open>ขอเข้าร่วม Alpha</button></div>
+    <div class="alpha mono">รับเฉพาะผู้ได้รับเชิญ · WINDOWS 11 · งาน Local ความเสี่ยงต่ำ</div>
+  </div>
+  <div class="receipt" role="region" aria-label="ตัวอย่างหน้าจอหลักฐานของ Obveri">
+    <div class="receiptbar"><span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot on"></i></span><span class="mono">ตัวอย่างหลักฐาน · ไม่ใช่ข้อมูลสด</span></div>
+    <div class="console-tabs" role="tablist" aria-label="ตัวอย่างมุมมองหลักฐาน"><button class="console-tab" id="tab-events" role="tab" aria-selected="true" aria-controls="panel-events">เหตุการณ์</button><button class="console-tab" id="tab-receipt" role="tab" aria-selected="false" aria-controls="panel-receipt" tabindex="-1">ใบยืนยัน</button><button class="console-tab" id="tab-boundary" role="tab" aria-selected="false" aria-controls="panel-boundary" tabindex="-1">ขอบเขต</button></div>
+    <div class="console-panel active" id="panel-events" role="tabpanel" aria-labelledby="tab-events"><div class="event"><time>00:00.012</time><span><b>observe</b> process=14720 port=4310</span></div><div class="event"><time>00:00.018</time><span><b>match</b> candidate=7be4…a902 generation=4</span></div><div class="event"><time>00:00.026</time><span><b>verify</b> audit_chain=valid containment=owned</span></div><div class="event"><time>00:00.031</time><span><b>closeout</b> active_processes=0 port=clear</span></div><div class="decision"><span class="mono">ผลการตรวจ</span><strong class="mono">ไปต่อได้</strong></div></div>
+    <div class="console-panel" id="panel-receipt" role="tabpanel" aria-labelledby="tab-receipt" hidden><div class="receiptbody"><div class="rtitle"><strong>ยืนยันการปิดงานแล้ว</strong><span class="seal mono">SHA-256 SEALED</span></div><div class="row"><span>candidate</span><b class="mono hash">7be4…a902</b></div><div class="row"><span>worktree</span><b>C:\work\agent-preview</b></div><div class="row"><span>containment</span><b>job-object / generation 4</b></div><div class="row"><span>process</span><b>เหลือ 0 · ไม่พบ root</b></div><div class="row"><span>port</span><b>4310 ว่าง</b></div></div></div>
+    <div class="console-panel" id="panel-boundary" role="tabpanel" aria-labelledby="tab-boundary" hidden><div class="event"><time>มี</time><span>วงจรงาน local ที่จัดการผ่าน Windows broker</span></div><div class="event"><time>มี</time><span>readiness · preflight · status · closeout</span></div><div class="event"><time>ไม่มี</time><span>สิทธิ์ production / deployment</span></div><div class="event"><time>ไม่มี</time><span>managed lifecycle บน macOS / Linux</span></div><div class="event"><time>ไม่มี</time><span>การแยก process อันตรายจาก user เดียวกัน</span></div></div>
+  </div>
+</section>
+<section class="ticker"><div class="wrap tickerin mono"><span><b>ดู</b> ว่ามีอะไรทำงานอยู่</span><span><b>ยืนยัน</b> ว่าเป็นของใคร</span><span><b>ไปต่อ</b> เมื่อหลักฐานครบ</span></div></section>
+<section class="wrap section problem-section" id="problems">
+  <div class="sectionhead"><h2>เครื่องเดียว หลาย agent แต่ไม่ต้องเดาว่าอะไรค้างอยู่</h2><p>แชตอาจจบไปแล้ว แต่ server, browser หรือ worker ยังทำงานต่อได้ Obveri ทำให้ agent ตัวถัดไปเห็นหลักฐานจากระบบจริง ไม่ต้องไล่เดาจากประวัติ terminal</p></div>
+  <div class="outcomes" aria-label="ปัญหาที่ Obveri ช่วยตรวจ"><article><span class="outcome-mark">01</span><h3>รู้ว่าใครใช้ port อยู่</h3><p>ดูก่อนว่า listener เป็นของงานชุดไหน แทนที่จะเปิด server ใหม่แล้วรอให้ชน</p></article><article><span class="outcome-mark">02</span><h3>เจอ preview server ที่ยังไม่ปิด</h3><p>ตรวจ process tree ที่ยังทำงานจริง ไม่ต้องเชื่อเพียงว่าแชตก่อนหน้าปิดงานแล้ว</p></article><article><span class="outcome-mark">03</span><h3>ตรวจว่า worktree ลบได้จริง</h3><p>ยังไม่ให้ลบตราบใดที่วงจรงานของ worktree นั้นยังมีสถานะค้างอยู่</p></article><article><span class="outcome-mark">04</span><h3>ไม่แตะ process ที่ไม่รู้เจ้าของ</h3><p>รายงานว่าเกิดการชน แต่ไม่ฆ่างานที่ Obveri ยังพิสูจน์ไม่ได้ว่าเป็นเจ้าของ</p></article></div>
+</section>
+<section class="wrap section" id="how">
+  <div class="sectionhead"><h2>ดูให้เห็น จับคู่ให้ถูก แล้วค่อยตัดสินใจ</h2><p>PID หรือ port ที่เปิดอยู่เป็นเพียงเบาะแส Obveri เทียบสิ่งที่ Windows เห็นตอนนี้กับข้อมูลงานและประวัติเจ้าของที่บันทึกไว้</p></div>
+  <div class="flow"><article class="step"><div class="num mono">01 / OBSERVE</div><h3>ดูว่ายังมีอะไรทำงานอยู่</h3><p>ตรวจตัวตนของ process, port, project และ worktree โดยไม่รับงานแปลกหน้ามาดูแลหรือฆ่าทิ้ง</p></article><article class="step"><div class="num mono">02 / VERIFY</div><h3>ยืนยันว่าเป็นงานชุดเดียวกัน</h3><p>เทียบ resource ที่พบกับ candidate digest, ownership generation และประวัติ audit ของงาน</p></article><article class="step"><div class="num mono">03 / PROCEED</div><h3>หลักฐานครบจึงให้ไปต่อ</h3><p>ถ้าพบ listener แปลกหน้า ตัวตนเปลี่ยน หรือ cleanup ไม่ครบ ระบบจะหยุดไว้ก่อนแทนการเดา</p></article></div>
+</section>
+<section class="wrap section" id="boundary">
+  <div class="sectionhead"><h2>Alpha ที่บอกขอบเขตกันตรง ๆ</h2><p>รุ่นแรกตั้งใจเริ่มแคบ Obveri ดูแลงาน local ความเสี่ยงต่ำบน Windows เท่านั้น ไม่ได้ให้สิทธิ์แตะ production และไม่อ้างว่าควบคุมระบบที่ยังไม่รองรับ</p></div>
+  <div class="boundary"><article class="bound"><h3>รองรับตอนนี้</h3><ul><li>วงจรงาน local ที่จัดการผ่าน Windows broker</li><li>readiness doctor และ admission preflight</li><li>fenced ownership และ durable audit</li><li>verified closeout และ cleanup receipt</li></ul></article><article class="bound no"><h3>ยังไม่รองรับ</h3><ul><li>การบังคับใช้นโยบาย production หรือ deployment</li><li>managed lifecycle บน macOS / Linux</li><li>การแยก process อันตรายจาก user เดียวกัน</li><li>การรับรอง test และ artifact</li></ul></article></div>
+</section>
+<section class="final" id="invite"><div class="wrap"><div class="eyebrow">ผู้ใช้กลุ่มแรก · 5–10 คน</div><h2>เอา workflow ที่วุ่นที่สุดของคุณมา 1 งาน</h2><p>เรากำลังรับนักพัฒนาที่ใช้หลาย agent, หลาย worktree และหลาย preview server บน Windows เพื่อทดสอบว่า Obveri รับมือกรณียุ่งจริงได้หรือไม่ ไม่ใช่แค่กรณีที่ทุกอย่างทำงานสวยงาม</p><button class="button" type="button" data-open>ขอเข้าร่วม Alpha</button></div></section>
+</main>
+<footer class="wrap footer"><span>Obveri · Observe. Verify. Proceed.</span><nav class="project-links" aria-label="ลิงก์โครงการ"><a href="https://github.com/obveri/obveri" rel="noreferrer">GitHub</a><a href="https://github.com/obveri/obveri/security/policy" rel="noreferrer">Security</a><a href="https://github.com/obveri/obveri/blob/main/docs/PRIVACY_AND_DATA_HANDLING.md" rel="noreferrer">Privacy</a></nav><span>MIT · Trusted-user Windows Alpha</span></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-describedby="modal-description" aria-hidden="true"><div class="dialog"><button class="close" type="button" aria-label="ปิด">×</button><div class="eyebrow">ตัวอย่างขั้นตอนขอเข้าร่วม</div><h3 id="mt">ขอเข้าร่วม Alpha</h3><p id="modal-description">แบบฟอร์มจริงจะถามเกี่ยวกับเครื่อง Windows, วิธีใช้ agent และปัญหา resource ชนกันหนึ่งกรณี ช่องทางรับสมัครจะเปิดหลังผ่าน release gate เท่านั้น</p><div class="prototype">ตัวอย่างเท่านั้น · ไม่มีการส่งข้อมูล</div></div></div>
+</body>
+</html>

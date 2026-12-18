@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 90 894 894" role="img" aria-labelledby="title desc">
+  <title id="title">Obveri open-loop mark</title>
+  <desc id="desc">A luminous green rounded evidence loop with a deliberate opening.</desc>
+  <rect x="180" y="90" width="894" height="894" rx="84" fill="#050708"/>
+  <path d="M699 268H556Q514 268 485 298L390 395Q365 421 365 458V550Q365 588 392 615L493 716Q520 743 558 743H697Q735 743 762 716L862 616Q889 589 889 551V458Q889 420 862 393L806 337" fill="none" stroke="#83FA78" stroke-width="110" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

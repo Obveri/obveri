@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Obveri local operational state
+.obveri/
+*.db
+*.db-shm
+*.db-wal
+.demo/
+.hermes/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

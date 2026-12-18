@@ -1,0 +1,39 @@
+name: Feature request
+description: Propose an outcome without silently expanding authority
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: User or operator outcome
+      description: Describe the problem and observable outcome, not only a preferred implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Current evidence and alternatives
+    validations:
+      required: true
+  - type: textarea
+    id: non_goals
+    attributes:
+      label: Scope and non-goals
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security, privacy, authority, and compatibility impact
+      description: Include new data, dependencies, network behavior, supported platforms, migration, and rollback.
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundary
+    attributes:
+      label: Boundary confirmation
+      options:
+        - label: This proposal does not assume production, deployment, publication, or release authority.
+          required: true
