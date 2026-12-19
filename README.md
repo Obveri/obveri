@@ -615,19 +615,37 @@ The Phase 1A registry validates this full state/transition graph and fences its 
 
 ## Evidence Cockpit
 
+### Live Black Box Cockpit (`obveri ui`)
+
+[![Obveri Live Black Box Cockpit showing flight recorder ledger, auto-selected lease evidence inspector, hash-chained audit tape, live admission preflight, host doctor checks and MCP config](docs/images/obveri-blackbox-cockpit.png)](docs/images/obveri-blackbox-cockpit.png)
+
+*Live local flight recorder (`obveri ui`, loopback-only `127.0.0.1`, read-only inspection & admission preflight, `EN / ไทย` toggle). Click for the full-resolution image.*
+
+Launch the live cockpit against your local SQLite registry:
+
+```bash
+uv run obveri ui
+```
+
+What you can inspect live on localhost:
+
+- **Flight Recorder Ledger:** filterable active, blocking, and closed leases with declared ports, fence generation, and SHA-256 candidate digests.
+- **Black Box Evidence Inspector:** exact runtime identity (`PID`, containment ID, owner/session) and the tamper-evident **Hash-Chained Audit Tape** (`#sequence`, state transitions, reasons, timestamps).
+- **Live Safety Brake (Preflight):** run read-only `ALLOW` / `BLOCK` admission checks directly against any project path and port list.
+- **Host Readiness (Doctor) & MCP:** live environment health checks plus 1-click JSON config copy for Claude Code, Cursor, Codex, and Antigravity.
+
+> `obveri ui` binds strictly to loopback (`127.0.0.1`, `localhost`, `::1`), enforces a route allowlist and strict CSP headers, never silently creates a missing registry, and exposes **no process-kill or broker-mutation controls**.
+
+<details>
+<summary><strong>Historical Phase 0 Design Prototype</strong> (fictional sample data · <code>examples/serve_cockpit.py</code>)</summary>
+
+<br>
+
 [![Obveri Evidence Cockpit design prototype showing admission and continuity lanes, fictional resource state, simulated audit continuity and a sample allow decision](docs/images/evidence-cockpit-overview.png)](docs/images/evidence-cockpit-overview.png)
 
-*Phase 1A README, Phase 0-origin design prototype: fictional sample data, not a live or authoritative registry projection. Click for the full-resolution image.*
+*Phase 0-origin design prototype (`docs/phase0-cockpit.html`): fictional sample data illustrating the admission and continuity lanes, not an authoritative live registry projection.*
 
-The Cockpit prototype makes the causal chain visible:
-
-- **Admission lane:** request → registry scan → TCP/UDP scan → result.
-- **Continuity lane:** lease → simulated runtime identity check → classification → state/audit.
-- **Resource row:** owner, candidate and current lifecycle state.
-- **Audit continuity:** semantic events linked to tamper-evident evidence.
-- **Decision panel:** the reason for `ALLOW` or `BLOCK` and declared assurance.
-
-Run it locally:
+Run the static prototype locally:
 
 ```bash
 uv run python examples/serve_cockpit.py
@@ -635,7 +653,7 @@ uv run python examples/serve_cockpit.py
 
 Then open <http://127.0.0.1:8765/>. Stop the preview with <kbd>Ctrl</kbd>+<kbd>C</kbd>.
 
-> The current Cockpit uses fictional sample data and is a design prototype, not an authoritative live registry projection. It labels this boundary in the UI.
+</details>
 
 ---
 
