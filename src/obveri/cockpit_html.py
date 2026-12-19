@@ -549,11 +549,9 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{
 <header class="topbar">
   <div class="brand-group">
     <div class="brand">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M8 30V8h48v18H37" fill="none" stroke="#ff8a4c" stroke-width="6" stroke-linecap="square"/>
-        <path d="M56 34v22H8V38h19" fill="none" stroke="#f5f2eb" stroke-width="6" stroke-linecap="square"/>
-        <path d="M37 26 27 38M27 26l10 12" stroke="#83fa78" stroke-width="4"/>
-        <rect x="29" y="29" width="6" height="6" fill="#f5f2eb"/>
+      <svg viewBox="180 90 894 894" aria-hidden="true">
+        <rect x="180" y="90" width="894" height="894" rx="140" fill="#0d1115" stroke="rgba(131,250,120,.28)" stroke-width="28"/>
+        <path d="M699 268H556Q514 268 485 298L390 395Q365 421 365 458V550Q365 588 392 615L493 716Q520 743 558 743H697Q735 743 762 716L862 616Q889 589 889 551V458Q889 420 862 393L806 337" fill="none" stroke="#83fa78" stroke-width="110" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <span>Obveri</span>
     </div>
@@ -874,12 +872,19 @@ function renderInspector(data){
     </div>
     <div class="section-sub">Hash-Chained Audit Tape (${audit.length})</div>
     <div class="timeline">
-      ${audit.length ? audit.slice().reverse().slice(0, 12).map((ev)=>`
+      ${audit.length ? audit.slice().reverse().slice(0, 12).map((ev)=>{
+        const p = ev.payload || {};
+        const step = (p.from_state && p.to_state) ? `${p.from_state} → ${p.to_state}` : (p.to_state || p.state || "");
+        const detail = [step, p.reason || ev.reason || ""].filter(Boolean).join(" · ");
+        const seqNum = ev.sequence ?? ev.seq ?? "-";
+        const ts = (ev.occurred_at || ev.created_at || "").replace("T", " ").slice(0, 19);
+        return `
         <div class="tape-row">
-          <span class="tape-seq">#${esc(ev.seq)}</span>
-          <div class="tape-ev"><strong>${esc(ev.event_type)}</strong><span>${esc(ev.reason || ev.to_state || "")}</span></div>
-          <span class="tape-time">${esc((ev.created_at || "").replace("T"," ").slice(0,19))}</span>
-        </div>`).join("") : `<div class="empty"><p>No audit events recorded.</p></div>`}
+          <span class="tape-seq">#${esc(seqNum)}</span>
+          <div class="tape-ev"><strong>${esc(ev.event_type)}</strong><span>${esc(detail)}</span></div>
+          <span class="tape-time">${esc(ts)}</span>
+        </div>`;
+      }).join("") : `<div class="empty"><p>No audit events recorded.</p></div>`}
     </div>
     <div class="section-sub">OS Observations (${obs.length})</div>
     <div class="timeline">
@@ -955,6 +960,10 @@ async function refreshAll(){
     $("kpiLeasesSub").textContent = `${total} total · ${blocking} blocking`;
 
     renderLeases();
+    if (!state.selectedId && state.leases.length > 0) {
+      const preferred = state.leases.find((l)=>!TERMINAL.has(l.state)) || state.leases[0];
+      state.selectedId = preferred.lease_id;
+    }
     if (state.selectedId && state.leases.some((l)=>l.lease_id === state.selectedId)) {
       selectLease(state.selectedId);
     }
